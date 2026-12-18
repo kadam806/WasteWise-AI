@@ -182,3 +182,33 @@ Final Year Engineering Project – 2027
 ---
 
 **WasteWise AI – Making Waste Management Smarter with AI! ♻️**
+
+## 📸 Project Screenshots
+
+### Home Page
+![Home Page](frontend/public/screenshots/home.png)
+
+### Login Page
+![Login Page](frontend/public/screenshots/login.png)
+
+### Citizen Dashboard
+![Citizen Dashboard](frontend/public/screenshots/citizen-dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](frontend/public/screenshots/admin-dashboard.png)
+
+### Staff Dashboard
+![Staff Dashboard](frontend/public/screenshots/staff-dashboard.png)
+
+
+### Waste Prediction
+![Waste Prediction](frontend/public/screenshots/waste-prediction.png)
+
+### Waste Map
+![Waste Map](frontend/public/screenshots/waste-map.png)
+
+### Route Optimization
+![Route Optimization](frontend/public/screenshots/Routeopti.png)
+
+### AI Chatbot
+![AI Chatbot](frontend/public/screenshots/ai-chatbot.png)
