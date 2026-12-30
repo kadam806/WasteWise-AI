@@ -24,7 +24,7 @@ import {
 import { Link } from "react-router-dom";
 import "./CitizenDashboard.css";
 
-const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com";
+const API_URL = "https://wastewise-ai-backend-dm2u.onrender.com";
 
 function CitizenDashboard() {
   const [activeSection, setActiveSection] = useState("overview");

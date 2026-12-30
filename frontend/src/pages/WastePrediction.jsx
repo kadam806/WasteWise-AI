@@ -22,7 +22,7 @@ import {
 
 import "./WastePrediction.css";
 
-const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com";
+const API_URL = "https://wastewise-ai-backend-dm2u.onrender.com";
 
 export default function WastePrediction() {
 

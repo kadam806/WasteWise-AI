@@ -41,7 +41,7 @@ function RouteOptimization() {
       }
 
       const response = await fetch(
-        "http://https://wastewise-ai-backend-dm2u.onrender.com/api/routes/optimize",
+        "https://wastewise-ai-backend-dm2u.onrender.com/api/routes/optimize",
         {
           method: "POST",
           headers: {

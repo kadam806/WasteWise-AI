@@ -29,7 +29,7 @@ import "./WasteMap.css";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
-const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com";
+const API_URL = "https://wastewise-ai-backend-dm2u.onrender.com";
 
 const defaultIcon = L.icon({
   iconUrl: markerIcon,

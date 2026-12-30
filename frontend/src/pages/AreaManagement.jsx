@@ -15,7 +15,7 @@ import {
 
 import "./AreaManagement.css";
 
-const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com";
+const API_URL = "https://wastewise-ai-backend-dm2u.onrender.com";
 
 const emptyForm = {
   name: "",
