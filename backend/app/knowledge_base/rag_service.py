@@ -1,4 +1,6 @@
+
 import os
+from threading import Lock
 
 from dotenv import load_dotenv
 from google import genai
@@ -12,7 +14,7 @@ load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
-    raise ValueError("GEMINI_API_KEY is missing in .env")
+    raise ValueError("GEMINI_API_KEY is missing in environment variables.")
 
 # Gemini client
 client = genai.Client(api_key=API_KEY)
@@ -133,7 +135,14 @@ knowledge_documents = [
 ]
 
 
-# Initialize ChromaDB
+# =====================================
+# CHROMADB INITIALIZATION
+# =====================================
+
+vector_store = None
+vector_store_lock = Lock()
+
+
 def initialize_vector_store():
 
     vector_store = Chroma(
@@ -155,14 +164,36 @@ def initialize_vector_store():
     return vector_store
 
 
-# Load vector database
-vector_store = initialize_vector_store()
+# =====================================
+# LAZY LOAD VECTOR DATABASE
+# =====================================
+
+def get_vector_store():
+
+    global vector_store
+
+    if vector_store is None:
+
+        with vector_store_lock:
+
+            if vector_store is None:
+
+                print("Initializing WasteWise Knowledge Base...")
+
+                vector_store = initialize_vector_store()
+
+    return vector_store
 
 
-# Retrieve relevant information
+# =====================================
+# RETRIEVE RELEVANT INFORMATION
+# =====================================
+
 def retrieve_context(question: str):
 
-    results = vector_store.similarity_search(
+    db = get_vector_store()
+
+    results = db.similarity_search(
         question,
         k=3
     )
@@ -178,8 +209,14 @@ def retrieve_context(question: str):
     return context
 
 
-# Generate RAG response
-def generate_rag_response(question: str, language: str = "English"):
+# =====================================
+# GENERATE RAG RESPONSE
+# =====================================
+
+def generate_rag_response(
+    question: str,
+    language: str = "English"
+):
 
     context = retrieve_context(question)
 
@@ -218,13 +255,20 @@ def generate_rag_response(question: str, language: str = "English"):
     return response.text.strip()
 
 
+# =====================================
+# LOCAL TESTING
+# =====================================
+
 if __name__ == "__main__":
 
     question = "What is waste segregation?"
 
     print("\nSearching WasteWise Knowledge Base...")
 
-    answer = generate_rag_response(question, "English")
+    answer = generate_rag_response(
+        question,
+        "English"
+    )
 
     print("\nWasteWise AI RAG Response")
     print("-------------------------")
