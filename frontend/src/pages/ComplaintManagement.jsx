@@ -18,7 +18,7 @@ import {
 
 import "./ComplaintManagement.css";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com";
 
 export default function ComplaintManagement() {
   const [complaints, setComplaints] = useState([]);

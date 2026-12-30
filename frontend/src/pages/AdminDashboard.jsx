@@ -67,7 +67,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        "http://localhost:8000/api/notifications/my",
+        "http://https://wastewise-ai-backend-dm2u.onrender.com/api/notifications/my",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -102,7 +102,7 @@ function AdminDashboard() {
     fetchNotifications();
 
     const socket = new WebSocket(
-      `ws://localhost:8000/ws/notifications?token=${encodeURIComponent(token)}`
+      `ws://https://wastewise-ai-backend-dm2u.onrender.com/ws/notifications?token=${encodeURIComponent(token)}`
     );
 
     socket.onopen = () => {
@@ -150,7 +150,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:8000/api/notifications/${notificationId}/read`,
+        `http://https://wastewise-ai-backend-dm2u.onrender.com/api/notifications/${notificationId}/read`,
         {
           method: "PATCH",
           headers: {
@@ -196,7 +196,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        "http://localhost:8000/api/ai-reports/generate",
+        "http://https://wastewise-ai-backend-dm2u.onrender.com/api/ai-reports/generate",
         {
           method: "GET",
           headers: {
@@ -243,7 +243,7 @@ function AdminDashboard() {
 
     try {
       const response = await fetch(
-        "http://localhost:8000/api/ai-reports/history",
+        "http://https://wastewise-ai-backend-dm2u.onrender.com/api/ai-reports/history",
         {
           headers: {
             Authorization: `Bearer ${token}`,

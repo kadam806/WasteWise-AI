@@ -16,8 +16,8 @@ import {
 
 import "./AIChatbot.css";
 
-const API_URL = "http://localhost:8000/api/ai-chatbot/chat";
-const SEGREGATION_API = "http://localhost:8000/api/ai-chatbot/segregation";
+const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com/api/ai-chatbot/chat";
+const SEGREGATION_API = "http://https://wastewise-ai-backend-dm2u.onrender.com/api/ai-chatbot/segregation";
 
 const suggestions = [
   "How can I reduce household waste?",

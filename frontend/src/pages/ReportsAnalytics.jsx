@@ -32,7 +32,7 @@ import {
 import "./ReportsAnalytics.css";
 
 
-const API_URL = "http://localhost:8000/api/predictions/analytics";
+const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com/api/predictions/analytics";
 
 const COLORS = ["#22c55e", "#f59e0b", "#3b82f6"];
 

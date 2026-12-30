@@ -22,7 +22,7 @@ import {
 import { Link } from "react-router-dom";
 import "./StaffDashboard.css";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "http://https://wastewise-ai-backend-dm2u.onrender.com";
 
 function StaffDashboard() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -185,7 +185,7 @@ function StaffDashboard() {
     fetchComplaints();
 
     const socket = new WebSocket(
-      `ws://localhost:8000/ws/notifications?token=${encodeURIComponent(token)}`
+      `ws://https://wastewise-ai-backend-dm2u.onrender.com/ws/notifications?token=${encodeURIComponent(token)}`
     );
 
     socket.onopen = () => {
